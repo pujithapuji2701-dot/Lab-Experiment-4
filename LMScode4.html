@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus Dashboard</title>
+<style>
+:root {
+--primary-color: #2563eb;
+--secondary-color: #7c3aed;
+--bg-color: #f5f7fb;
+--card-bg: #ffffff;
+--text-color: #172033;
+--muted-color: #64748b;
+--border-color: #dbe2ea;
+--shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+--radius: 14px;
+--space: 16px;
+}
+[data-theme="dark"] {
+--primary-color: #60a5fa;
+--secondary-color: #a78bfa;
+--bg-color: #0f172a;
+--card-bg: #1e293b;
+--text-color: #f8fafc;
+--muted-color: #cbd5e1;
+--border-color: #334155;
+--shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+animation: cardIn .55s ease both;
+}
+.card:hover {
+transform: translateY(-6px);
+}
+.card:has(.urgent) {
+border-color: #ef4444;
+}
+.card h2 { margin-top: 0; }
+.card p { color: var(--muted-color); }
+.card .urgent {
+color: #ef4444;
+font-weight: 700;
+}
+.card:nth-child(2) { animation-delay: .08s; }
+.card:nth-child(3) { animation-delay: .16s; }
+.card:nth-child(4) { animation-delay: .24s; }
+@keyframes cardIn {
+from { opacity: 0; transform: translateY(18px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@container (max-width: 650px) {
+.dashboard { grid-template-columns: 1fr; }
+.card { padding: 18px; }
+}
+@media (max-width: 700px) {
+header { flex-wrap: wrap; }
+nav { order: 3; width: 100%; }
+main { padding-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+animation-duration: .01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: .01ms !important;
+scroll-behavior: auto !important;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KLU Smart Campus</div>
+<nav aria-label="Main navigation">
+<a href="#home">Home</a>
+<a href="#events">Events</a>
+<a href="#clubs">Clubs</a>
+<a href="#services">Services</a>
+</nav>
+<button id="themeToggle" type="button"
+aria-label="Switch to dark mode">n Dark Mode</button>
+</header>
+<main id="home">
+<section class="hero">
+<h1>Smart Campus Dashboard</h1>
+<p>View campus events, student clubs, announcements and useful campus services in one place.</p>
+</section>
+<section class="dashboard" aria-label="Campus information cards">
+<article class="card" id="events">
+<h2>n Campus Events</h2>
+<p>Upcoming workshops, seminars and cultural activities.</p>
+<button type="button">View Events</button>
+</article>
+<article class="card" id="clubs">
+<h2>n Student Clubs</h2>
+<p>Explore technical, cultural, sports and creative student clubs.</p>
+<button type="button">Explore Clubs</button>
+</article>
+<article class="card">
+<h2>n Announcements</h2>
+<p class="urgent">Important: Check the latest campus notices.</p>
+<button type="button">Read Notices</button>
+</article>
+<article class="card" id="services">
+<h2>n Campus Services</h2>
+<p>Access library, transport, help desk and other campus services.</p>
+<button type="button">View Services</button>
+</article>
+</section>
+</main>
+<script>
+const button = document.getElementById("themeToggle");
+const root = document.documentElement;
+button.addEventListener("click", () => {
+const dark = root.getAttribute("data-theme") === "dark";
+if (dark) {
+root.removeAttribute("data-theme");
+button.textContent = "n Dark Mode";
+button.setAttribute("aria-label", "Switch to dark mode");
+} else {
+root.setAttribute("data-theme", "dark");
+button.textContent = "nn Light Mode";
+button.setAttribute("aria-label", "Switch to light mode");
+}
+});
+</script>
+</body>
+</html>
